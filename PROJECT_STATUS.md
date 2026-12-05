@@ -1,41 +1,13 @@
 # EVIDEX — Project Status
 
-## Current Development Stage
-- **Stage:** Phase 1 Complete — Moving to Phase 2 (Core Engine & Case Management)
+- **Repository:** `https://github.com/adityanikam922-byte/EVIDEX` (`main` branch)
+- **Milestone:** v1.0 Workstation Baseline
+- **Quality Gates:** `ruff`, `pytest`, and `mypy` passing across the codebase
 
-## Completed Features
-- Created base directory layout (`src/evidex/core`, `tests`, `config`, `docs`)
-- Initialized Git repository
-- Configured `pyproject.toml`, `.gitignore`, `src/evidex/__init__.py`, and `README.md`
-- Created dedicated `.venv` inside `~/Projects/EVIDEX` and installed `evidex` in editable mode
-- Implemented initial CLI entry point (`src/evidex/cli.py`) and verified `ruff check src tests`
-
-## Features in Progress
-- Phase 2: Core Engine & Case Management (`CASE_0001` folder structure, case SQLite DB, manifest)
-
-## Pending Features
-- Phase 3: Evidence Integrity (SHA-256 hashing, chain-of-custody ledger, read-only folder & RAW/DD acquisition)
-- Phase 4: File Signatures, Metadata Extraction & SQLite/WAL Forensics
-- Phase 5: Universal Forensic Search Engine (SQLite FTS5) & Timeline Builder
-- Phase 6: File Recovery / Carving & Disk Images (E01 / filesystem support)
-- Phase 7: Mobile (ADB Android, iOS Backups) & OS Artefact Modules (Windows, Linux, macOS)
-- Phase 8: Automated HTML/PDF Reporting & PySide6 GUI
-- Phase 9: Validation, Synthetic Test Suite & Release Packaging
-
-## Project Structure
-- `pyproject.toml`, `README.md`, `PROJECT_STATUS.md`, `.gitignore`
-- `src/evidex/__init__.py`, `src/evidex/cli.py`, `src/evidex/core/`
-- `tests/`, `config/`, `docs/`
-
-## Dependencies
-- Installed in `.venv`: `typer`, `rich`, `pydantic`, `PyYAML`, `pytest`, `ruff`, `mypy`
-
-## Test Results
-- `ruff check src tests`: passed (`All checks passed!`)
-- Unit tests: not written yet
-
-## Known Limitations
-- Only `evidex version` exists in the CLI so far; case management and forensic engines are not built yet.
-
-## Next Development Step
-- Design and create the Case Management module (`src/evidex/core/case_manager.py`) and wire `evidex case create` into `src/evidex/cli.py`.
+## Completed Components
+- **Case & Evidence Management (`src/evidex/core/case_manager.py`):** Creates structured `Cases/CASE_XXXX` workspaces separating original evidence, recovered artifacts, reports, and `Case_Information/case.db`.
+- **Integrity & Chain of Custody (`src/evidex/core/integrity.py`):** Computes and verifies SHA-256 digests and appends schema-adaptive `chain_of_custody` audit entries.
+- **Signatures & SQLite/WAL Forensics (`src/evidex/core/signatures.py`, `src/evidex/core/sqlite_forensics.py`):** Detects file signatures with extension mismatch checks and inspects SQLite 3 databases plus `-wal`, `-shm`, and `-journal` headers.
+- **File Carver (`src/evidex/core/carver.py`):** Carves PNG, JPEG, PDF, ZIP (handling EOCD comment length), and SQLite 3 databases into `Recovered_Data/` with SHA-256 hashes and custody logging.
+- **Search, Timeline & Reporting (`src/evidex/core/search_engine.py`, `src/evidex/core/timeline.py`, `src/evidex/core/reporter.py`):** Performs recursive text searches, builds unified UTC timelines, and generates Markdown case reports.
+- **CLI & PySide6 GUI (`src/evidex/cli.py`, `src/evidex/gui/main_window.py`):** Provides `evidex` and `evidex gui` commands along with the 4-tab desktop workstation featuring active case syncing, **Refresh Custody**, a `Timeline Events` table, inline Markdown report preview, and **Inspect Carved DB**.
