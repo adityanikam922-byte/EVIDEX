@@ -28,7 +28,7 @@ from PySide6.QtWidgets import (
 )
 
 from evidex import __version__
-from evidex.core.carver import carve_file_signatures
+from evidex.core.carver import CarvedArtifact, carve_file_signatures
 from evidex.core.case_manager import create_case, get_case_summary, list_cases
 from evidex.core.integrity import (
     compute_sha256,
@@ -63,6 +63,7 @@ class EvidexMainWindow(QMainWindow):
     def __init__(self, base_dir: Path | None = None) -> None:
         super().__init__()
         self.base_dir = (base_dir or Path.cwd()).expanduser().resolve()
+        self._last_carved_artifacts: list[CarvedArtifact] = []
         self.setWindowTitle(f"EVIDEX Workstation v{__version__}")
         self.resize(1120, 760)
 
@@ -465,9 +466,12 @@ class EvidexMainWindow(QMainWindow):
         self.carve_source_input.setPlaceholderText("Source binary or disk image path")
         self.carve_browse_btn = QPushButton("Browse...")
         self.carve_run_btn = QPushButton("Carve Signatures")
+        self.inspect_carved_db_btn = QPushButton("Inspect Carved DB")
+        self.inspect_carved_db_btn.setEnabled(False)
         carve_row.addWidget(self.carve_source_input, stretch=1)
         carve_row.addWidget(self.carve_browse_btn)
         carve_row.addWidget(self.carve_run_btn)
+        carve_row.addWidget(self.inspect_carved_db_btn)
 
         search_row = QHBoxLayout()
         self.search_dir_input = QLineEdit(str(self.base_dir))
@@ -500,6 +504,7 @@ class EvidexMainWindow(QMainWindow):
 
         self.carve_browse_btn.clicked.connect(self._browse_carve_source)
         self.carve_run_btn.clicked.connect(self._on_carve)
+        self.inspect_carved_db_btn.clicked.connect(self._on_inspect_carved_db)
         self.search_run_btn.clicked.connect(self._on_search)
         self.timeline_btn.clicked.connect(self._on_timeline)
         self.report_btn.clicked.connect(self._on_report)
@@ -534,6 +539,10 @@ class EvidexMainWindow(QMainWindow):
                 investigator=self.case_investigator_input.text().strip() or "Investigator",
                 log_custody=True,
             )
+            self._last_carved_artifacts = arts
+            has_sqlite = any(a.file_type == "SQLite Database" for a in arts)
+            self.inspect_carved_db_btn.setEnabled(has_sqlite)
+
             lines = [f"Carved {len(arts)} artifact(s):"]
             for a in arts:
                 lines.append(
@@ -545,6 +554,17 @@ class EvidexMainWindow(QMainWindow):
             self._on_load_custody()
         except (FileNotFoundError, ValueError) as exc:
             self._show_error("Carve Error", str(exc))
+
+    def _on_inspect_carved_db(self) -> None:
+        sqlite_arts = [
+            a for a in self._last_carved_artifacts if a.file_type == "SQLite Database"
+        ]
+        if not sqlite_arts:
+            self._show_error("No Carved Database", "Carve an image containing a SQLite DB first.")
+            return
+        self.sqlite_file_input.setText(sqlite_arts[0].output_path)
+        self.tabs.setCurrentIndex(2)
+        self._on_inspect_sqlite()
 
     def _on_search(self) -> None:
         target_dir = Path(self.search_dir_input.text().strip() or ".").expanduser().resolve()
