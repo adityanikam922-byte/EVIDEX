@@ -53,89 +53,140 @@ Open Terminal and run:
 
 ```bash
 git clone https://github.com/adityanikam922-byte/EVIDEX.git
+
 cd EVIDEX
+
 python3 -m venv .venv
+
 source .venv/bin/activate
+
 python3 -m pip install --upgrade pip
+
 python3 -m pip install -e ".[dev]"
+```
 
 Launch the desktop GUI or inspect CLI commands:
-Bash
 
+```bash
 evidex gui
-evidex --help
 
-Windows
+evidex --help
+```
+
+### Windows
 
 Open PowerShell and run:
-PowerShell
 
+```powershell
 git clone https://github.com/adityanikam922-byte/EVIDEX.git
-cd EVIDEX
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
-evidex gui
 
-macOS
+cd EVIDEX
+
+python -m venv .venv
+
+.venv\Scripts\Activate.ps1
+
+python -m pip install --upgrade pip
+
+python -m pip install -e ".[dev]"
+```
+
+Launch the desktop GUI:
+
+```powershell
+evidex gui
+```
+
+### macOS
 
 Open Terminal and run:
-Bash
 
+```bash
 git clone https://github.com/adityanikam922-byte/EVIDEX.git
+
 cd EVIDEX
+
 python3 -m venv .venv
+
 source .venv/bin/activate
+
 python3 -m pip install --upgrade pip
+
 python3 -m pip install -e ".[dev]"
+```
+
+Launch the desktop GUI:
+
+```bash
 evidex gui
+```
 
-Using EVIDEX (End-to-End Workflow)
+---
 
-    Initialize a Forensic Case:
-    Bash
+## Using EVIDEX (End-to-End Workflow)
 
+### Initialize a Forensic Case:
+
+```bash
 evidex init-case --title "USB Drive Triage" --investigator "Aditya"
+```
 
-Compute & Verify Evidence SHA-256 Hash:
-Bash
+### Compute & Verify Evidence SHA-256 Hash:
 
+```bash
 evidex hash path/to/evidence.dd --case-id CASE_0001 --investigator "Aditya"
+```
 
-Inspect File Signatures & SQLite/WAL Databases:
-Bash
+### Inspect File Signatures & SQLite/WAL Databases:
 
+```bash
 evidex inspect-file path/to/suspect_file
+
 evidex inspect-sqlite path/to/database.db
+```
 
-Carve Embedded Artifacts (PNG, JPEG, PDF, ZIP, SQLite):
-Bash
+### Carve Embedded Artifacts (PNG, JPEG, PDF, ZIP, SQLite):
 
+```bash
 evidex carve path/to/evidence.dd --case-id CASE_0001 --investigator "Aditya"
+```
 
-Search Artifacts, Build Timeline & Generate Report:
-Bash
+### Search Artifacts, Build Timeline & Generate Report:
 
+```bash
 evidex search Cases/CASE_0001 "password"
+
 evidex timeline CASE_0001
+
 evidex report CASE_0001 --investigator "Aditya"
+```
 
-Or Run Everything Visually in the Desktop Workstation:
-Bash
+### Or Run Everything Visually in the Desktop Workstation:
 
-    evidex gui
+```bash
+evidex gui
+```
 
-Verification & Quality Checks
-Bash
+---
 
+## Verification & Quality Checks
+
+```bash
 ruff check src tests
-python -m pytest
-mypy src
 
-Disclaimer
+python -m pytest
+
+mypy src
+```
+
+---
+
+## Disclaimer
 
 This tool is intended for educational purposes, digital forensics coursework, and authorized incident response or recovery investigations only. Always maintain read-only copies of original evidence media.
-Author
 
-Aditya Nikam (@adityanikam922-byte)
+---
+
+## Author
+
+**Aditya Nikam** (@adityanikam922-byte)
